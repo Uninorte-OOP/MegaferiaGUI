@@ -1,13 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package core.models.factory;
 
+import core.models.Publisher;
+import core.models.Stand;
+
 /**
- *
- * @author jhon0
+ * Maneja asociaciones entre stands y editoriales
  */
 public class PublisherAssignmentFactory {
-    
+
+    public void link(Stand stand, Publisher publisher) {
+        if (!stand.getPublishers().contains(publisher)) {
+            stand.addPublisher(publisher);
+        }
+        if (!publisher.getStands().contains(stand)) {
+            publisher.addStand(stand);
+        }
+    }
 }
+

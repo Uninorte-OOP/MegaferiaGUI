@@ -1,13 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package core.models.interfaces;
 
-/**
- *
- * @author jhon0
- */
-public interface IAuthor {
-    
+import java.util.List;
+
+public interface IAuthor extends IPerson {
+
+    List<IBook> getBooks();
+
+    int getBookQuantity();
+
+    int getPublisherQuantity();
 }

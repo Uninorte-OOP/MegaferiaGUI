@@ -1,13 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package core.models.factory;
 
+import core.controllers.dto.StandCreationRequest;
+import core.models.Stand;
+
 /**
- *
- * @author jhon0
+ * Fábrica para crear stands
  */
 public class StandFactory {
-    
+
+    public Stand createStand(StandCreationRequest request) {
+        return new Stand(request.getId(), request.getPrice());
+    }
 }
+

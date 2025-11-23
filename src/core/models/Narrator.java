@@ -4,27 +4,29 @@
  */
 package core.models;
 
+import core.models.interfaces.INarrator;
 import java.util.ArrayList;
 
 /**
  *
  * @author edangulo
  */
-public class Narrator extends Person {
-    
-    private ArrayList<Audiobook> books;
+public class Narrator extends Person implements INarrator {
+
+    private final ArrayList<Audiobook> books;
 
     public Narrator(long id, String firstname, String lastname) {
         super(id, firstname, lastname);
         this.books = new ArrayList<>();
     }
-    
+
+    @Override
     public int getBookQuantity() {
         return this.books.size();
     }
-    
+
     public void addBook(Audiobook book) {
         this.books.add(book);
     }
-    
+
 }

@@ -4,24 +4,28 @@
  */
 package core.models;
 
+import core.models.interfaces.IManager;
+import core.models.interfaces.IPublisher;
+
 /**
  *
  * @author edangulo
  */
-public class Manager extends Person {
-    
+public class Manager extends Person implements IManager {
+
     private Publisher publisher;
 
     public Manager(long id, String firstname, String lastname) {
         super(id, firstname, lastname);
     }
 
-    public Publisher getPublisher() {
+    @Override
+    public IPublisher getPublisher() {
         return publisher;
     }
 
     public void setPublisher(Publisher publisher) {
         this.publisher = publisher;
     }
-    
+
 }

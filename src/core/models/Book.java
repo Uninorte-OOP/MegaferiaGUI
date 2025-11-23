@@ -4,14 +4,18 @@
  */
 package core.models;
 
+import core.models.interfaces.IAuthor;
+import core.models.interfaces.IBook;
+import core.models.interfaces.IPublisher;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
  * @author edangulo
  */
-public abstract class Book {
-    
+public abstract class Book implements IBook {
+
     protected String title;
     protected ArrayList<Author> authors;
     protected final String isbn;
@@ -28,39 +32,48 @@ public abstract class Book {
         this.format = format;
         this.value = value;
         this.publisher = publisher;
-        
+
         for (Author autor : this.authors) {
             autor.addBook(this);
         }
         this.publisher.addBook(this);
     }
 
+    @Override
     public String getTitle() {
         return title;
     }
 
-    public ArrayList<Author> getAuthors() {
-        return authors;
+    @Override
+    public List<IAuthor> getAuthors() {
+        ArrayList<IAuthor> authorCopies = new ArrayList<>();
+        authorCopies.addAll(this.authors);
+        return authorCopies;
     }
 
+    @Override
     public String getIsbn() {
         return isbn;
     }
 
+    @Override
     public String getGenre() {
         return genre;
     }
 
+    @Override
     public String getFormat() {
         return format;
     }
 
+    @Override
     public double getValue() {
         return value;
     }
 
-    public Publisher getPublisher() {
+    @Override
+    public IPublisher getPublisher() {
         return publisher;
     }
-    
+
 }

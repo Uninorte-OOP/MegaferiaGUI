@@ -11,9 +11,9 @@ import java.util.ArrayList;
  * @author edangulo
  */
 public class PrintedBook extends Book {
-    
-    private int pages;
-    private int copies;
+
+    private final int pages;
+    private final int copies;
 
     public PrintedBook(String title, ArrayList<Author> authors, String isbn, String genre, String format, double value, Publisher publisher, int pages, int copies) {
         super(title, authors, isbn, genre, format, value, publisher);
@@ -28,5 +28,5 @@ public class PrintedBook extends Book {
     public int getCopies() {
         return copies;
     }
-    
+
 }

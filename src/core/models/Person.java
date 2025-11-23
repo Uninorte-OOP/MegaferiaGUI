@@ -4,12 +4,14 @@
  */
 package core.models;
 
+import core.models.interfaces.IPerson;
+
 /**
  *
  * @author edangulo
  */
-public abstract class Person {
-    
+public abstract class Person implements IPerson {
+
     protected final long id;
     protected String firstname;
     protected String lastname;
@@ -20,20 +22,24 @@ public abstract class Person {
         this.lastname = lastname;
     }
 
+    @Override
     public long getId() {
         return id;
     }
 
+    @Override
     public String getFirstname() {
         return firstname;
     }
 
+    @Override
     public String getLastname() {
         return lastname;
     }
-    
+
+    @Override
     public String getFullname() {
         return firstname + " " + lastname;
     }
-    
+
 }

@@ -1,13 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package core.models.factory;
 
 /**
- *
- * @author jhon0
+ * Fábrica genérica para crear modelos
  */
-public interface IModelFactory {
-    
+public interface IModelFactory<T, R> {
+
+    T create(R data);
 }
+

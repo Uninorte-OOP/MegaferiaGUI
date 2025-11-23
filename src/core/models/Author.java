@@ -4,41 +4,51 @@
  */
 package core.models;
 
+import core.models.interfaces.IAuthor;
+import core.models.interfaces.IBook;
+import core.models.interfaces.IPublisher;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
  * @author edangulo
  */
-public class Author extends Person {
-    
-    private ArrayList<Book> books;
+public class Author extends Person implements IAuthor {
+
+    private final ArrayList<Book> books;
 
     public Author(long id, String firstname, String lastname) {
         super(id, firstname, lastname);
         this.books = new ArrayList<>();
     }
 
-    public ArrayList<Book> getBooks() {
-        return books;
+    @Override
+    public List<IBook> getBooks() {
+        ArrayList<IBook> bookCopies = new ArrayList<>();
+        bookCopies.addAll(this.books);
+        return bookCopies;
     }
-    
+
+    @Override
     public int getBookQuantity() {
         return this.books.size();
     }
-    
+
     public void addBook(Book book) {
         this.books.add(book);
     }
-    
+
+    @Override
     public int getPublisherQuantity() {
-        ArrayList<Publisher> publishers = new ArrayList<>();
+        ArrayList<IPublisher> publishers = new ArrayList<>();
         for (Book book : this.books) {
-            if (!publishers.contains(book.getPublisher())) {
-                publishers.add(book.getPublisher());
+            IPublisher publisher = book.getPublisher();
+            if (publisher != null && !publishers.contains(publisher)) {
+                publishers.add(publisher);
             }
         }
         return publishers.size();
     }
-    
+
 }
